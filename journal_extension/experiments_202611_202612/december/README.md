@@ -23,6 +23,8 @@ Copy the five sibling directories to a writable research workspace. Run on Linux
 
 ## Starting the parent study
 
+To fetch the BERT weights used on the A40, run `python3 code/fetch_bert.py` from `heimdallm-mc80-20261208/`. The script checks each file against `bert_hub_manifest.json` before placing it in `models/bert-base-uncased/`. The manifest pins the five model and tokenizer files to Hugging Face revision `86b5e0934494bd15c9632b12f734a8a67f723594`.
+
 The compact controller expects a completed two-round DistilBERT preflight. If restoring a workspace with that preflight, run `"$HEIMDALLM_TRAIN_PYTHON" code/run_queue.py` from the parent study directory. On a fresh workspace with the prerequisites above, initialize the same preflight first:
 
 ```bash

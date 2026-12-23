@@ -12,6 +12,8 @@ These are the AG News journal-extension experiments following the two-client mat
 | `nonprivate-c4-20261124` | `bootstrap.py` constructs the unclipped nonprivate C4 support controls for three independent generations. |
 | `publicreal-20261124` | `prepare.py` selects balanced, disjoint public AG News samples for three real-text guidance buffers and constructs the matched training pipeline. |
 
+The P2 and repeat3 base sources were verified against their A40 copies. Rebuilding the length, nonprivate C4 and public-real runners from those sources reproduced all 24 deployed Python files before the public-real queue moved to GPU 3. The BP/GD replay corresponds to the deployed `replay_cpu.py`, which also supports CUDA. The eight-client entry documents a frozen study plan and its locally archived implementation.
+
 ## Restore the experiment layout
 
 Render the sources into a new directory to bind the command templates and Python source to your paths. This operation only writes the source workspace and works on a CPU machine. Use an absolute path without spaces or shell metacharacters for the workspace and resource paths.
