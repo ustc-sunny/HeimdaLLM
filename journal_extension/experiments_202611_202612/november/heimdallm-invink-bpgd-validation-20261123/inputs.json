@@ -1,0 +1,284 @@
+{
+  "arms": {
+    "PUBLIC_MATCH_C4_R2": {
+      "condition": "PUBLIC_C4",
+      "development_accuracy": 0.6689453125,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/PUBLIC_MATCH_C4_R2/cloud_data.h5",
+        "sha256": "d786319f83c4c391e2fa093e96bb4befec95fa4528c1de7b5ed33c1474bb42b8"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/PUBLIC_MATCH_C4_R2/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "PUBLIC_MATCH_C4_R3": {
+      "condition": "PUBLIC_C4",
+      "development_accuracy": 0.6572265625,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/PUBLIC_MATCH_C4_R3/cloud_data.h5",
+        "sha256": "9561a3b9078fbb309b47bf1c08e1c69fb5394f8eed8351223ccb8cee79ae4adb"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/PUBLIC_MATCH_C4_R3/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "PUBLIC_MATCH_C4_R4": {
+      "condition": "PUBLIC_C4",
+      "development_accuracy": 0.6611328125,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/PUBLIC_MATCH_C4_R4/cloud_data.h5",
+        "sha256": "7426f936b201d74cab53e5507744e75bf70242d69cb52e7dbcfe4ff0842d0bae"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/PUBLIC_MATCH_C4_R4/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "PUBLIC_R1": {
+      "condition": "PUBLIC_C8",
+      "development_accuracy": 0.6103515625,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-pilot-20261103/guidance/PUBLIC/cloud_data.h5",
+        "sha256": "0b91639fb425476b3dcb75b334f2a42811467c5c109f6bc0a5d900e33169f385"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-pilot-20261103/guidance/PUBLIC/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "PUBLIC_MATCH_C8_R2": {
+      "condition": "PUBLIC_C8",
+      "development_accuracy": 0.6572265625,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/PUBLIC_MATCH_C8_R2/cloud_data.h5",
+        "sha256": "5bc4ac62d312260c5d0dbedfb0fd29127c0de2ace9f815b04277bf47590999ef"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/PUBLIC_MATCH_C8_R2/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "PUBLIC_MATCH_C8_R3": {
+      "condition": "PUBLIC_C8",
+      "development_accuracy": 0.6591796875,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/PUBLIC_MATCH_C8_R3/cloud_data.h5",
+        "sha256": "a5ad2982711832c2a85b9ac4dd2c9a4c525795e53fd45f9e4070737f951e25cd"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/PUBLIC_MATCH_C8_R3/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "NONPRIVATE_R1": {
+      "condition": "NONPRIVATE_C8",
+      "development_accuracy": 0.6962890625,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-pilot-20261103/guidance/NONPRIVATE/cloud_data.h5",
+        "sha256": "a521171f251481e8729eec9eb67c7577060d7f486bf6821ff126ea039d447763"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-pilot-20261103/guidance/NONPRIVATE/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "NONPRIVATE_R2": {
+      "condition": "NONPRIVATE_C8",
+      "development_accuracy": 0.71875,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/NONPRIVATE_R2/cloud_data.h5",
+        "sha256": "f8e1c7b04f03329258a204f8192505b277bfaaac914e8fb064a15e4be46222ee"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/NONPRIVATE_R2/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "NONPRIVATE_R3": {
+      "condition": "NONPRIVATE_C8",
+      "development_accuracy": 0.7060546875,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/NONPRIVATE_R3/cloud_data.h5",
+        "sha256": "ae413bcd35802e72609bcefaa825d0a90116ff95a550dfd45ab79f1e38b9d485"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/NONPRIVATE_R3/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "DP_E4_R1": {
+      "condition": "DP_E4",
+      "development_accuracy": 0.6953125,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-tradeoff-dense-20261104/guidance/DP_E4/cloud_data.h5",
+        "sha256": "fd509730ee84f7e12339146d7c90cb2edc471b1447568fcae340334975b3a7a7"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-tradeoff-dense-20261104/guidance/DP_E4/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "DP_E4_R2": {
+      "condition": "DP_E4",
+      "development_accuracy": 0.6259765625,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/DP_E4_R2/cloud_data.h5",
+        "sha256": "52703b249719ff7ecc49872370567e0d12e01480bf492463126901bb66fb32c6"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/DP_E4_R2/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "DP_E4_R3": {
+      "condition": "DP_E4",
+      "development_accuracy": 0.671875,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/DP_E4_R3/cloud_data.h5",
+        "sha256": "c0195fabbfe22c475d35c3a28d56d89ce5ab8b9dec46bb1672d1c3a6ba54bb9f"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/DP_E4_R3/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "DP_E8_R1": {
+      "condition": "DP_E8",
+      "development_accuracy": 0.58203125,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-pilot-20261103/guidance/DP_E8/cloud_data.h5",
+        "sha256": "1e3a4789bd8ad83790d000c200d33332d1b6fd4bd099545ea38718b8df02a337"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-pilot-20261103/guidance/DP_E8/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "DP_E8_R2": {
+      "condition": "DP_E8",
+      "development_accuracy": 0.5986328125,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/DP_E8_R2/cloud_data.h5",
+        "sha256": "0c5fb0934cc6b6ceffcc1deb99bc7d699e5b409beef52cd68323daa8ba2784a1"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-p2-replication-20261105/guidance/DP_E8_R2/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "DP_E8_R3": {
+      "condition": "DP_E8",
+      "development_accuracy": 0.6904296875,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/DP_E8_R3/cloud_data.h5",
+        "sha256": "80d6533c189ba3c6993e9d654a5986e9f04de9d60645c95ab108c7dcfc30cfe0"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-repeat3-20261106/guidance/DP_E8_R3/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    },
+    "REAL_MATCHED": {
+      "condition": "REAL_MATCHED",
+      "development_accuracy": null,
+      "data": {
+        "path": "@RUNS@/heimdallm-invink-p1-controls-20261105/guidance/REAL_MATCHED/cloud_data.h5",
+        "sha256": "2298c69a4791874cf5913c6e88c0c7bbfbb5da4818ecd946803a9f7541805888"
+      },
+      "partition": {
+        "path": "@RUNS@/heimdallm-invink-p1-controls-20261105/guidance/REAL_MATCHED/cloud_partition.h5",
+        "sha256": "b740b69996959c2ad6f4404dbb08b1bf6b5b661e45d4792c520b0f6bcd835dd8"
+      }
+    }
+  },
+  "states": [
+    {
+      "id": "PUBLIC_MATCH_C8_R3_s57_r00",
+      "round": 0,
+      "seed": 57,
+      "path": "@RUNS@/heimdallm-invink-repeat3-20261106/runs/PUBLIC_MATCH_C8_R3/seed_57/diagnostic_checkpoints/round_00.pt",
+      "sha256": "0556dd7fe9d173309c021bd7700aaa707c5939cd39c0721f05c28e83aeb4ca51"
+    },
+    {
+      "id": "PUBLIC_MATCH_C8_R3_s57_r10",
+      "round": 10,
+      "seed": 57,
+      "path": "@RUNS@/heimdallm-invink-repeat3-20261106/runs/PUBLIC_MATCH_C8_R3/seed_57/diagnostic_checkpoints/round_10.pt",
+      "sha256": "ee8bf017f2f07aa5bdae85446a3c8fb8b7f17bbc806a4d0059cead7641410510"
+    },
+    {
+      "id": "PUBLIC_MATCH_C8_R3_s57_r25",
+      "round": 25,
+      "seed": 57,
+      "path": "@RUNS@/heimdallm-invink-repeat3-20261106/runs/PUBLIC_MATCH_C8_R3/seed_57/diagnostic_checkpoints/round_25.pt",
+      "sha256": "634668e9b47ca9a2d5142716344dec3debca50c5bf59709de952f92c1b0084bd"
+    },
+    {
+      "id": "PUBLIC_MATCH_C8_R3_s57_r50",
+      "round": 50,
+      "seed": 57,
+      "path": "@RUNS@/heimdallm-invink-repeat3-20261106/runs/PUBLIC_MATCH_C8_R3/seed_57/diagnostic_checkpoints/round_50.pt",
+      "sha256": "8ca83c187366c6ed489a54306a780124a053ed0821eb9fd7e7c6c847ca8171b8"
+    },
+    {
+      "id": "REAL_MATCHED_s57_r25",
+      "round": 25,
+      "seed": 57,
+      "path": "@RUNS@/heimdallm-invink-p1-controls-20261105/runs/REAL_MATCHED/seed_57/diagnostic_checkpoints/round_25.pt",
+      "sha256": "92b02b593d626220e9fb97b12840f970b1c0cdb794073c0a7fe3fbddc7782bda"
+    },
+    {
+      "id": "REAL_MATCHED_s57_r50",
+      "round": 50,
+      "seed": 57,
+      "path": "@RUNS@/heimdallm-invink-p1-controls-20261105/runs/REAL_MATCHED/seed_57/diagnostic_checkpoints/round_50.pt",
+      "sha256": "59e4399082fec8e77f564b91a93ea19be601ec21ffc3753986e1f9a6c8025235"
+    },
+    {
+      "id": "PUBLIC_MATCH_C8_R3_s58_r00",
+      "round": 0,
+      "seed": 58,
+      "path": "@RUNS@/heimdallm-invink-repeat3-20261106/runs/PUBLIC_MATCH_C8_R3/seed_58/diagnostic_checkpoints/round_00.pt",
+      "sha256": "21923e6670e00b5a11520aabe27d205f61f84e41a5db5a84abedc1dc1dd708f6"
+    },
+    {
+      "id": "PUBLIC_MATCH_C8_R3_s58_r25",
+      "round": 25,
+      "seed": 58,
+      "path": "@RUNS@/heimdallm-invink-repeat3-20261106/runs/PUBLIC_MATCH_C8_R3/seed_58/diagnostic_checkpoints/round_25.pt",
+      "sha256": "5ba027eb55876af439a19b3298f562df5b1cfa90f348c8218075b8534f30d3f1"
+    },
+    {
+      "id": "PUBLIC_MATCH_C8_R3_s58_r50",
+      "round": 50,
+      "seed": 58,
+      "path": "@RUNS@/heimdallm-invink-repeat3-20261106/runs/PUBLIC_MATCH_C8_R3/seed_58/diagnostic_checkpoints/round_50.pt",
+      "sha256": "eb0985b2601475094b4caeb85797a3bd8dfdc61196d316184d44d4ed8aa85042"
+    }
+  ],
+  "production_gate": {
+    "sha256": {
+      "FedML/fedml_api/distributed/fedsgd/FedSgdServer.py": "8700c3629543fba92b9d403bdcb3f08fe5b7daf8853b5338e7842931c80d0741",
+      "data_manager/text_classification_data_manager.py": "a001b6873ff2c7f688dd86861bdb4e0d8e39809767fd3f46019a6ff5c5f67240",
+      "experiments/distributed/transformer_exps/run_tc_exps/fedavg_main_tc.py": "6491e95d81f641e79b26111731e8f277665419ace9d209b46e3ed3e25204cacb",
+      "FedML/fedml_api/distributed/fedsgd/FedSgdCloud.py": "786d7308cf6e4c7e54a93fa70e3084cbe81e2f46c506fd37c79c514e1d399c86",
+      "forward_training/tc_transformer_trainer_distribute.py": "5594a1ce89cd141f388d7aaeb7d59f6ce693b0cd64b65875f33b68fb6dbadf9f",
+      "forward_training/utils/fwdgrad_utils.py": "7d41e51876c090ab427b88248a5981b634f6aaf5977b5d7a8bf1911a516a2665"
+    },
+    "base_commit": "04cb83d5ebb5cfb05e1851629d2578855f2f3906"
+  },
+  "base_model_files": {
+    "config.json": "69c94b0222d5d1f4b0ad027ca7416cdafb98378cbbb8305d0bf47c9365c60c83",
+    "pytorch_model.bin": "e60d71610916da4787c5513c81bc026d415708528295502fb3e1a6fe1485ea7c",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  },
+  "replay_helper_sha256": "bba848bab77b873f1297efb50e970a69b0e33071ed63b9fba3b8b333426b7ddc",
+  "command": {
+    "path": "@RUNS@/heimdallm-invink-repeat3-20261106/references/guided_seed57.command.txt",
+    "sha256": "02b94a2a7eabd59291d1aab020df0ff0a2d0b56975a7ceebd2d2f50b732bb93a"
+  }
+}

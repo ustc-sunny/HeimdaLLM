@@ -1,0 +1,31 @@
+{
+  "status": "frozen",
+  "dataset": "agnews",
+  "source_clients": [
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "logical_clients": 8,
+  "clients_per_round": 8,
+  "guidance_records": 64,
+  "arms": [
+    "PUBLIC_C8_MC8",
+    "NONPRIVATE_C8_MC8",
+    "REAL_MATCHED_MC8"
+  ],
+  "fl_seeds": [
+    57,
+    58
+  ],
+  "rounds": 50,
+  "new_generation_artifacts": 2,
+  "new_dp_releases": 0,
+  "maximum_new_endpoints": 6,
+  "official_test_used": false
+}

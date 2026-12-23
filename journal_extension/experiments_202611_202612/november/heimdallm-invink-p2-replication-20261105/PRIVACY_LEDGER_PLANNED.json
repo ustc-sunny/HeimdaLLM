@@ -1,0 +1,21 @@
+{
+  "scope": "Synthetic release only; excludes nonprivate data and raw-data FL transcript",
+  "delta": 1e-05,
+  "new_releases": [
+    {
+      "arm": "DP_E4_R2",
+      "epsilon": 4,
+      "fresh_secret_randomness": true
+    },
+    {
+      "arm": "DP_E8_R2",
+      "epsilon": 8,
+      "fresh_secret_randomness": true
+    }
+  ],
+  "new_rho_sum": 1.3467881928259449,
+  "previous_accounting_file": "references/PRIOR_RELEASE_ACCOUNTING.json",
+  "composition_rule": "Add rho of every attempted private release on the same records, including conservative full cost for interrupted attempts; convert once at total delta.",
+  "public_controls_private_access": false,
+  "new_FL_training_privacy_cost": "No new synthetic release; FL itself outside this guarantee"
+}

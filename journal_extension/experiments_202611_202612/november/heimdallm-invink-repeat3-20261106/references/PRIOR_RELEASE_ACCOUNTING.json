@@ -1,0 +1,20 @@
+{
+  "attempts": [
+    {
+      "arm": "DP_E4_R2",
+      "charge": "full release bound even if interrupted",
+      "complete": true,
+      "rho_charged": 0.29765199160262806
+    },
+    {
+      "arm": "DP_E8_R2",
+      "charge": "full release bound even if interrupted",
+      "complete": true,
+      "rho_charged": 1.0491362012233167
+    }
+  ],
+  "delta": 1e-05,
+  "epsilon_total_conservative": 34.90321018799583,
+  "rho_total_conservative": 11.69550143908199,
+  "scope": "Ideal joint DP synthetic artifacts only; research archive, nonprivate artifacts and FL not protected"
+}

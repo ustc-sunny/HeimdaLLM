@@ -1,0 +1,36 @@
+{
+  "protocol_id": "invink_p2_replication_20261105",
+  "status": "frozen_before_execution",
+  "active_new_arms": [
+    "DP_E4_R2",
+    "DP_E8_R2",
+    "PUBLIC_MATCH_C4_R2",
+    "PUBLIC_MATCH_C8_R2"
+  ],
+  "fl_seeds": [
+    57,
+    58
+  ],
+  "rounds": 50,
+  "maximum_new_endpoints": 8,
+  "new_generation_artifacts": 4,
+  "new_DP_releases": 2,
+  "generation_repetition": 2,
+  "records_per_artifact": 64,
+  "records_per_class": 16,
+  "public_sampling_seed": 5704,
+  "dp_secret_state_saved": false,
+  "official_test_access": false,
+  "no_automatic_regeneration": true,
+  "no_accuracy_based_selection": true,
+  "larger_scale_or_further_repetitions_authorized_in_this_queue": false,
+  "client_ids": [
+    100,
+    101
+  ],
+  "train_records_per_client": 120,
+  "development_records": 512,
+  "expected_updates": 750,
+  "expected_directions": 1500,
+  "expected_queries": 3000
+}

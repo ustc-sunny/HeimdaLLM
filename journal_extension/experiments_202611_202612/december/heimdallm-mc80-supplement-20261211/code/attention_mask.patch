@@ -1,0 +1,52 @@
+--- a/forward_training/tc_transformer_trainer_distribute.py
++++ b/forward_training/tc_transformer_trainer_distribute.py
+@@ -456,6 +456,7 @@
+                         num_classes = self.num_labels,
+                         x=x,
+                         t=labels,
++                        attention_mask=batch[2].to(device),
+                     )
+ 
+                     # 生成扰动
+@@ -645,7 +646,7 @@
+                 x = batch[1].to(device)
+                 labels = batch[4].to(device)
+ 
+-                output = self.model(x)
++                output = self.model(x, attention_mask=batch[2].to(device))
+                 
+                 logits = output[0]
+ 
+@@ -756,7 +757,7 @@
+                 x = batch[1]
+                 labels = batch[4]
+ 
+-                output = self.model(x)
++                output = self.model(x, attention_mask=batch[2].to(device))
+                 logits = output[0]
+ 
+                 loss_fct = CrossEntropyLoss()
+--- a/forward_training/utils/fwdgrad_utils.py
++++ b/forward_training/utils/fwdgrad_utils.py
+@@ -45,7 +45,8 @@
+     x: torch.Tensor,
+     t: torch.Tensor,
+     num_classes: int = 10,
+-    buffers = None
++    buffers=None,
++    attention_mask=None,
+ ) -> torch.Tensor:
+     """Functional cross-entropy loss. Given a functional version of a pytorch model, which can be obtained with
+     `fmodel, params = functorch.make_functional(model)`, it computes the cross-entropy loss.
+@@ -61,7 +62,10 @@
+     Returns:
+         torch.Tensor: Cross-entropy loss.
+     """
+-    y = model(params,buffers, x)[0]
++    if attention_mask is None:
++        y = model(params, buffers, x)[0]
++    else:
++        y = model(params, buffers, x, attention_mask=attention_mask)[0]
+     return _get_loss(y, t, num_classes)
+ 
+ def calculate_jvp(func, params, v, h=0.01):

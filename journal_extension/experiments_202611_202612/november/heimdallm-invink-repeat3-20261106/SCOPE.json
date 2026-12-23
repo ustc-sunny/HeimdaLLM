@@ -1,0 +1,55 @@
+{
+  "protocol_id": "invink_repeat3_20261106",
+  "status": "frozen_before_execution",
+  "active_new_arms": [
+    "NONPRIVATE_R2",
+    "DP_E4_R3",
+    "PUBLIC_MATCH_C4_R3",
+    "NONPRIVATE_R3",
+    "DP_E8_R3",
+    "PUBLIC_MATCH_C8_R3",
+    "PUBLIC_MATCH_C4_R4"
+  ],
+  "fl_seeds": [
+    57,
+    58
+  ],
+  "rounds": 50,
+  "maximum_new_endpoints": 14,
+  "new_generation_artifacts": 7,
+  "new_DP_releases": 2,
+  "reused_endpoints": 16,
+  "focused_total_endpoints": 30,
+  "target_generation_artifacts_per_condition": 3,
+  "records_per_artifact": 64,
+  "records_per_class": 16,
+  "client_ids": [
+    100,
+    101
+  ],
+  "train_records_per_client": 120,
+  "development_records": 512,
+  "expected_updates": 750,
+  "expected_directions": 1500,
+  "expected_queries": 3000,
+  "dp_secret_state_saved": false,
+  "official_test_access": false,
+  "no_automatic_regeneration": true,
+  "no_accuracy_based_selection": true,
+  "larger_scale_or_further_repetitions_authorized_in_this_queue": false,
+  "primary_comparisons": [
+    "NONPRIVATE_C8 minus PUBLIC_C8",
+    "DP_E4 minus PUBLIC_C4",
+    "DP_E8 minus PUBLIC_C8",
+    "DP_E8 minus NONPRIVATE_C8"
+  ],
+  "generation_unit": "Average the two FL seeds within each independently generated artifact; retain all artifact values.",
+  "utility_assessment": "Descriptive strict public-baseline gap (Delta=0); no claim of noninferiority, optimal epsilon, or continuous feasible interval from three artifacts.",
+  "support_limit": "NONPRIVATE_C8 matches C8 only; DP4 vs NONPRIVATE_C8 is a whole-configuration contrast, not isolated clipping cost.",
+  "public_C4_replication_ids": [
+    2,
+    3,
+    4
+  ],
+  "no_fake_pairing_with_DP4_R1": true
+}

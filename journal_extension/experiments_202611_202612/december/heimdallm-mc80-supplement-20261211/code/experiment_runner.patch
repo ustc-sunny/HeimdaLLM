@@ -1,0 +1,85 @@
+--- a/training_runner.py
++++ b/training_runner.py
+@@ -8,6 +8,8 @@
+ import subprocess
+ import time
+ from study import *
++
++SUPPLEMENT = Path(__file__).resolve().parents[1]
+ 
+ def await_gpu():
+     while True:
+@@ -32,7 +34,7 @@
+     task,model,arm,rep,seed=[row[k] for k in ('task','model','arm','rep','seed')]
+     rounds=2 if preflight else ROUNDS
+     assert design['clients_per_round']==ACTIVE and design['rounds']==ROUNDS
+-    base=ROOT/task/'runs'/model/f'{arm}_r{rep}'/f'seed_{seed}'
++    base=SUPPLEMENT/task/'runs'/model/f'{arm}_r{rep}'/f'seed_{seed}'
+     if preflight:base=probe_dir or ROOT/'preflight'/f'active_{ACTIVE}'
+     if (base/'complete.json').is_file():
+         result=read(base/'complete.json')
+@@ -42,8 +44,13 @@
+     attempt=base/f'attempt_{1+len(list(base.glob("attempt_*")))}'
+     attempt.mkdir()
+     cloud=folder(task,arm,rep)
+-    proof=read(cloud/'packed.json')
+-    assert sha(cloud/'cloud_data.h5')==proof['data_sha256'] and sha(cloud/'cloud_partition.h5')==proof['partition_sha256']
++    no_cloud = arm == "NO_CLOUD"
++    alpha = "1.0" if no_cloud else "0.5"
++    proof = {"data_sha256": None}
++    if not no_cloud:
++        proof = read(cloud / "packed.json")
++        assert sha(cloud / "cloud_data.h5") == proof["data_sha256"]
++        assert sha(cloud / "cloud_partition.h5") == proof["partition_sha256"]
+     fixed=ROOT/task/'partition.h5'
+     assert sha(fixed)==design['tasks'][task]['partition_sha256']
+     if model=='bert':
+@@ -61,9 +68,18 @@
+                 '--manual_seed':seed,'--run_id':seed,'--model_type':model,'--model_name':MODELS[model],
+                 '--client_num_in_total':80,'--client_num_per_round':ACTIVE,'--comm_round':rounds}.items():
+         cmd[cmd.index(k)+1]=str(value)
++    if no_cloud:
++        for flag in ("--cloud_dataset", "--cloud_data_file_path", "--cloud_partition_file_path",
++                     "--cloud_partition_method", "--cloud_client_ids", "--cloud_max_seq_length"):
++            at = cmd.index(flag)
++            del cmd[at:at+2]
++    cmd[cmd.index("--alpha")+1] = alpha
+     cmd[cmd.index('240m')]='30m' if preflight else '480m'
+     command=attempt/'command.txt';command.write_text(shlex.join(cmd)+'\n')
+     env=environment(seed,gpu);env['HEIMDALLM_STAGE3_RUN_ID']='mc80_'+task+'_'+model+'_'+arm+f'_{rep}_{seed}'
++    env["PYTHONPATH"] = str(SUPPLEMENT / "overlay") + os.pathsep + env["PYTHONPATH"]
++    env["PYTHONDONTWRITEBYTECODE"] = "1"
++    env.pop("DISPLAY", None)
+     write(attempt/'execution.json',dict(gpu=gpu,started=time.time(),**row))
+     log=attempt/'train.log'
+     start=time.monotonic()
+@@ -87,17 +103,25 @@
+     batches=math.ceil(design['tasks'][task]['records_per_client']/8)
+     directions=[int(n) for n in re.findall(r'finite differences: nonzero=\d+/(\d+)',raw)]
+     assert updates==rounds*batches and directions==[ACTIVE]*updates,(updates,collections.Counter(directions))
+-    cond='real_matched' if arm=='REAL' else ('public_syn' if arm.startswith('PUBLIC') else 'client_syn')
++    if no_cloud:
++        assert raw.count("pure ZOO: cloud rank has no training data") == 1
++        assert raw.count("alpha=1: skip cloud BP") == rounds
++        assert raw.count("empty synchronization sentinel") == rounds
++        assert "Training with BP in the cloud:" not in raw
++        cond = "no_cloud"
++    else:
++        assert "Training with BP in the cloud:" in raw
++        cond = "public_syn" if arm.startswith("PUBLIC") else "client_syn"
+     summarize=[KDD,REPO/'journal_extension/summarize_fed_pilot.py','--log',log,'--metrics-out',attempt/'metrics.json',
+-               '--manifest-out',attempt/'manifest.json','--command-file',command,'--condition',cond,'--cloud-source',arm,
+-               '--evaluation-mode','dev','--stage','private_guidance_mc80','--alpha','0.5','--seed',str(seed),
++               '--manifest-out',attempt/'manifest.json','--command-file',command,'--condition',cond,'--cloud-source','none' if no_cloud else arm,
++               '--evaluation-mode','dev','--stage','masked_mc80_supplement','--alpha',alpha,'--seed',str(seed),
+                '--rounds',str(rounds),'--eval-every','1','--pre-update-eval','--logical-clients','80',
+                '--clients-per-round',str(ACTIVE),'--mpi-workers','1','--exit-code','0','--require-complete']
+     with (attempt/'validation.log').open('x') as out:
+         subprocess.run(summarize,cwd=attempt,env=env,stdout=out,stderr=subprocess.STDOUT,check=True)
+     final=read(attempt/'metrics.json')['evaluations'][-1]
+     write(base/'complete.json',dict(**row,attempt=attempt.name,accuracy=final['acc'],macro_f1=final['macro_f1'],
+-                                    updates=updates,directions=sum(directions),queries=2*sum(directions),guidance_sha256=proof['data_sha256'],
++                                    updates=updates,directions=sum(directions),queries=2*sum(directions),guidance_sha256=proof['data_sha256'],attention_mask=True,alpha=float(alpha),
+                                     clients_per_round=ACTIVE,rounds=rounds,wall_seconds=elapsed,sampled_gpu_peak_mib=peak_mib,gpu=gpu))
+ 
+ def run():

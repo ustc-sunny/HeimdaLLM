@@ -11,6 +11,13 @@ by the v3 runner: pre-update evaluation, fixed logical-client schedules,
 separate cloud datasets for the six control arms, query accounting, and more
 robust MPI shutdown and error handling.
 
+## Follow-up experiment code
+
+- [November studies](experiments_202611_202612/november/README.md) cover P2, independent repetitions, guidance comparisons, and BP gradient diagnostics.
+- [December 80-client studies](experiments_202611_202612/december/README.md) cover partial participation on AG News and SST-2, the attention-mask correction, and the fixed-support privacy-budget sweep.
+
+Each directory documents the training entry points and inputs needed to replay the experiments. The December studies reuse the November command templates and the [frozen downstream sources](invisibleink_20261105/downstream_overlay/).
+
 ## Current validated result
 
 `results/agnews_nondp_v3/` contains the compact, reviewable outputs for the

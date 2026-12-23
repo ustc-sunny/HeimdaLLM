@@ -1,0 +1,19 @@
+{
+  "delta": 1e-05,
+  "previous_rho": 11.69550143908199,
+  "new_releases": [
+    {
+      "arm": "DP_E4_R3",
+      "epsilon": 4.0
+    },
+    {
+      "arm": "DP_E8_R3",
+      "epsilon": 8.0
+    }
+  ],
+  "new_rho_sum": 1.3467881928259449,
+  "planned_total_rho": 13.042289631907936,
+  "planned_joint_epsilon": 37.54983201581172,
+  "scope": "Ideal DP synthetic releases only; NONPRIVATE references/text, development metrics and FL transcript not covered.",
+  "composition": "Every attempted new DP generation charged full bound, including interruptions; no reroll."
+}
