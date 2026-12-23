@@ -16,10 +16,12 @@ The P2 and repeat3 base sources were verified against their A40 copies. Rebuildi
 
 ## Restore the experiment layout
 
+Download the AG News examples and the original 1,000-client partition using the [dataset instructions](../../../README.md#ag-news). Pass the same resource directory to the command below.
+
 Render the sources into a new directory to bind the command templates and Python source to your paths. This operation only writes the source workspace and works on a CPU machine. Use an absolute path without spaces or shell metacharacters for the workspace and resource paths.
 
 ```sh
-python3 materialize.py /scratch/heimdallm-studies --resources /scratch/heimdallm-assets
+python3 materialize.py /scratch/heimdallm-studies --resources "$HEIMDALLM_RESOURCES"
 ```
 
 Use `--generator-python` to override the default `resources/envs/vllm/bin/python`. The audited training commands expect a Python interpreter under `resources/envs/kdd/bin/python`, model files under `resources/models`, and AG News HDF5 data and partitions under `resources/data/fednlp_data`. For GPU execution, pass the local `nvidia-smi` UUID for the corresponding physical index via `--gpu0-uuid`, `--gpu1-uuid` or `--gpu3-uuid`. The original CUDA checks expect those physical indices. Default placeholders support CPU inspection and prevent accidental GPU launches. Use the rendered repeat3 references when running the December study. The MC8 reference commands are derived from the two-client MPI templates with the mapping key set to `mapping_mc8`, matching the YAML written by its training runner.

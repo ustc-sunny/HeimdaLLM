@@ -12,6 +12,8 @@ These five directories contain the experiment programs for the 80-client study. 
 
 ## Workspace layout
 
+Follow the [dataset instructions](../../../README.md#data-preparation) to download AG News and SST-2 into `$HEIMDALLM_RESOURCES/data/fednlp_data/`.
+
 Copy the five sibling directories to a writable research workspace. Run on Linux with the training environment from the HeimdaLLM+ branch (MPI, CUDA PyTorch, h5py, NumPy, adapter-enabled Transformers, psutil and GNU coreutils). Generation uses a separate CUDA PyTorch/Transformers environment with local Qwen2.5-3B-Instruct weights. Keep training outputs and private inputs in the runtime workspace.
 
 - `HEIMDALLM_STUDIES` defaults to the parent of the five directories. The prep code needs the pilot cohort file at `heimdallm-invink-pilot-20261103/cohort/fixed_partition.h5` under this path.

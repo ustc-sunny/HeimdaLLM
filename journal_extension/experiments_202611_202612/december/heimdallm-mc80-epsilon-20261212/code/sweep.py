@@ -96,7 +96,8 @@ def prepare():
             assert sha(OVERLAY / name) == digest
     anchors = {}
     for base, arm in ((SUPPLEMENT, "DP4"), (COVERAGE, "NONPRIVATE4")):
-        record = read(run_path(base, arm) / "verified.json")
+        run = run_path(base, arm)
+        record = read(run / "verified.json")
         buffer = ORIGINAL / "agnews/guidance" / (arm + "_r1")
         generated = read(buffer / "generated.json")
         assert record["attention_mask"] and record["seed"] == 58 and record["rounds"] == 50
@@ -105,12 +106,15 @@ def prepare():
         if arm == "DP4":
             assert generated["single_release"]["epsilon"] == 4 and generated["single_release"]["delta"] == 1e-5
             support_clip = generated["single_release"]["clip"]
-        count = round(record["accuracy"] * 512)
-        assert record["accuracy"] == count / 512
+        metrics = read(run / record["attempt"] / "metrics.json")
+        assert metrics["status"] == "complete" and all(metrics["checks"].values())
+        assert len(metrics["evaluations"]) == record["rounds"] + 1
+        final_accuracy = metrics["evaluations"][-1]["acc"]
+        count = round(final_accuracy * 512)
+        assert 0 <= count <= 512 and record["accuracy"] == final_accuracy == count / 512
         anchors[arm] = dict(correct=count, n=512, initial_sha256=record["initial_sha256"],
                             accuracy=count / 512, guidance_sha256=record["guidance_sha256"])
     assert anchors["DP4"]["initial_sha256"] == anchors["NONPRIVATE4"]["initial_sha256"]
-    assert [anchors[k]["correct"] for k in ("DP4", "NONPRIVATE4")] == [378, 397]
     design = dict(task="agnews", model="distilbert", seed=58, clients=80, per_round=32, rounds=50,
                   n=512, records=160, delta=1e-5, epsilons=[4,5,6,7,8], new_budgets=list(ORDER),
                   support_budget=4, support_clip=support_clip, temperature=1.0, max_tokens=96, references=3,

@@ -1,5 +1,7 @@
 # HeimdaLLM: Efficient Cloud-assisted Federated Fine-tuning with Zeroth-Order Rectification for LLMs
 
+The `HeimdaLLM+` branch includes the [November AG News experiments](journal_extension/experiments_202611_202612/november/README.md) and the [December 80-client AG News and SST-2 experiments](journal_extension/experiments_202611_202612/december/README.md). The experiment directories contain source code and replay configuration. Download the public datasets separately using the instructions below.
+
 ## Installation
 <!-- http://doc.fedml.ai/#/installation -->
 After `git clone`-ing this repository, please run the following command to install our dependencies.
@@ -34,11 +36,48 @@ Some tasks can share the same trainer.
     1. `experiments/distributed/transformer_exps` is the entry point for federated training. It contains experiments for different tasks. We start from `experiments/distributed/transformer_exps/run_tc_exps`.
 
 ## Data Preparation
-We have pre-processed four datasets including AGNEWS, SST-2, 20News.(Need network access to drive.google.com)
+
+The November experiments use AG News. The December experiments also use SST-2. Each dataset needs one HDF5 file containing the examples and another assigning examples to clients. Set the shared resource directory in the shell where you run the download commands.
+
 ```bash
-gdown https://drive.google.com/uc?id=10S3Zg9HFmBuDkOusycefkugOCu27s0JT
-tar -zxvf fednlp_data.tar
+export HEIMDALLM_RESOURCES="${HEIMDALLM_RESOURCES:-$HOME/heimdallm-assets}"
+export FEDNLP="$HEIMDALLM_RESOURCES/data/fednlp_data"
+mkdir -p "$FEDNLP/data_files" "$FEDNLP/partition_files"
 ```
+
+### AG News
+
+Use the FwdLLM archive for the original `uniform_client_1000` split. The standard FedNLP S3 partition provides 100 clients and a newly generated split assigns different examples to clients. [Upstream download instructions](https://github.com/UbiquitousLearning/FwdLLM#data-preparation) · [Google Drive archive](https://drive.google.com/file/d/10S3Zg9HFmBuDkOusycefkugOCu27s0JT/view)
+
+```bash
+python3 -m pip install gdown
+gdown 'https://drive.google.com/uc?id=10S3Zg9HFmBuDkOusycefkugOCu27s0JT' \
+  -O "$HEIMDALLM_RESOURCES/data/fednlp_data.tar"
+tar -xzf "$HEIMDALLM_RESOURCES/data/fednlp_data.tar" -C "$HEIMDALLM_RESOURCES/data" \
+  fednlp_data/data_files/agnews_data.h5 fednlp_data/partition_files/agnews_partition.h5
+```
+
+Verify the two files against the inputs used in the experiments. On Linux, run the following from the same shell.
+
+```bash
+(cd "$FEDNLP" && sha256sum --check <<'SHA256'
+1474dd264d535b50ad2a7b1cf714bf11e182c2fe5b07f5e982feb31a9b114616  data_files/agnews_data.h5
+fd6196bc2518457856365ec8f8207b1eb4b278d165a829320fc5b9fdd0a67f12  partition_files/agnews_partition.h5
+SHA256
+)
+```
+
+### SST-2
+
+Download the two FedNLP files directly. The 80-client experiment selects its cohort from the `uniform` partition and uses the dataset key `sst_2`. [SST-2 examples](https://fednlp.s3.us-west-1.amazonaws.com/data_files/sst_2_data.h5) · [Client partition](https://fednlp.s3.us-west-1.amazonaws.com/partition_files/sst_2_partition.h5)
+
+```bash
+fednlp_url='https://fednlp.s3.us-west-1.amazonaws.com'
+curl -fL --retry 3 "$fednlp_url/data_files/sst_2_data.h5" -o "$FEDNLP/data_files/sst_2_data.h5"
+curl -fL --retry 3 "$fednlp_url/partition_files/sst_2_partition.h5" -o "$FEDNLP/partition_files/sst_2_partition.h5"
+```
+
+For November, pass `--resources "$HEIMDALLM_RESOURCES"` to `materialize.py`. December reads this environment variable directly. If SST-2 lives elsewhere, set `HEIMDALLM_SST2_DATA` to the directory containing its `data_files/` and `partition_files/` folders. Exact replay of the historical AG News runs also requires the frozen pilot cohort; the [December README](journal_extension/experiments_202611_202612/december/README.md#workspace-layout) lists the required artifacts.
 
 ## Demo Experiments: AGNEWS for DistilBERT (Discriminative)
 <!-- ## HeimdaLLM测试实验，模型: DistilBERT, 数据集: AGNEWS。 -->

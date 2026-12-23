@@ -33,7 +33,7 @@ def main():
     for name, item in manifest["arms"].items():
         readings = [row for row in rows if row["artifact"] == name]
         artifacts[name] = {
-            "condition": item["condition"], "development_accuracy": item["development_accuracy"],
+            "condition": item["condition"], "development_accuracy": item.get("development_accuracy"),
             **{key: mean(row[key] for row in readings) for key in metrics},
         }
     for condition in sorted({artifact["condition"] for artifact in artifacts.values()}):
